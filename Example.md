@@ -1,7 +1,3 @@
-# How to Install?
-
-Download the Discord.TS using npm, with the following command `npm i discord.js.ts`. You do not need to install discord.js, it will install together
-
 # Setup your bot
 
 First of all, you want to create a `TSClient` variable, you can pass the default options like from default Client of discord.js
