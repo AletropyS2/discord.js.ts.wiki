@@ -44,3 +44,47 @@ export default {
 `once` is an boolean that specify if the event will occurs just one time.
 
 `run` is an `Function => Promise<void>` that will pass as many arguments the event has, it can variate.
+
+# Creating Buttons
+To create buttons is the same pattern, but has some things a bit different
+
+`button.ts`
+```ts
+export default {
+   uniqueId: "button",
+   run: async(client, button) => {
+      button.reply("You clicked a button!");
+   }
+}
+```
+
+`uniqueId` Is the customId setted when creating a button
+
+## Custom Tags
+When creating a button you can istead use a `String` you can use an `Array<string>` on `uniqueId`.
+
+Using an array, every id in that array will be called to this archive.
+
+### Dynamic customId for unique file
+
+When creating a button you can use the syntax `$_<value>_` for referencing dynamic buttons to an unique file
+
+Example:
+```ts
+new ButtonBuilder()
+.setCustomId(`$_example_-${interaction.user.id}`
+.setLabel("Click Me!")
+.setStyle(ButtonStyle.Primary);
+```
+
+button.ts
+```ts
+export default {
+   uniqueId: "example",
+   run: async(client, button) => {
+      const id = button.customId.replace("$_example_", "");
+   }
+}
+```
+
+The `<value>` field must be the id on any button file.
